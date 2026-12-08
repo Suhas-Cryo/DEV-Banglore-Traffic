@@ -1,0 +1,12 @@
+Column,Q1,Q3,IQR,Lower Fence,Upper Fence,Outliers,Pct (%)
+Traffic Volume,19413.0,38058.5,18645.5,-8555.25,66026.75,24,0.27
+Average Speed,31.78,46.64,14.87,9.47,68.95,33,0.37
+Travel Time Index,1.24,1.5,0.26,0.86,1.89,0,0.0
+Congestion Level,64.29,100.0,35.71,10.73,153.56,3,0.03
+Road Capacity Utilization,97.35,100.0,2.65,93.39,103.97,2078,23.25
+Incident Reports,0.0,2.0,2.0,-3.0,5.0,100,1.12
+Environmental Impact,88.83,126.12,37.29,32.89,182.05,24,0.27
+Public Transport Usage,27.34,62.43,35.09,-25.29,115.05,0,0.0
+Traffic Signal Compliance,69.83,89.96,20.13,39.63,120.15,0,0.0
+Parking Usage,62.55,87.52,24.97,25.09,124.98,0,0.0
+Pedestrian and Cyclist Count,94.0,111.0,17.0,68.5,136.5,1316,14.73

@@ -1,0 +1,12 @@
+,Traffic Volume,Average Speed,Travel Time Index,Congestion Level,Road Capacity Utilization,Incident Reports,Environmental Impact,Public Transport Usage,Traffic Signal Compliance,Parking Usage,Pedestrian and Cyclist Count
+Traffic Volume,1.0,-0.34,0.7,0.84,0.65,0.34,1.0,-0.0,0.01,-0.03,-0.55
+Average Speed,-0.34,1.0,-0.38,-0.36,-0.25,-0.16,-0.34,0.02,0.0,0.0,0.21
+Travel Time Index,0.7,-0.38,1.0,0.75,0.51,0.32,0.7,-0.0,-0.0,-0.02,-0.42
+Congestion Level,0.84,-0.36,0.75,1.0,0.87,0.42,0.84,-0.0,0.0,-0.03,-0.74
+Road Capacity Utilization,0.65,-0.25,0.51,0.87,1.0,0.35,0.65,0.0,0.02,-0.03,-0.87
+Incident Reports,0.34,-0.16,0.32,0.42,0.35,1.0,0.34,-0.0,-0.0,-0.02,-0.29
+Environmental Impact,1.0,-0.34,0.7,0.84,0.65,0.34,1.0,-0.0,0.01,-0.03,-0.55
+Public Transport Usage,-0.0,0.02,-0.0,-0.0,0.0,-0.0,-0.0,1.0,-0.01,0.02,0.0
+Traffic Signal Compliance,0.01,0.0,-0.0,0.0,0.02,-0.0,0.01,-0.01,1.0,0.01,-0.01
+Parking Usage,-0.03,0.0,-0.02,-0.03,-0.03,-0.02,-0.03,0.02,0.01,1.0,0.03
+Pedestrian and Cyclist Count,-0.55,0.21,-0.42,-0.74,-0.87,-0.29,-0.55,0.0,-0.01,0.03,1.0

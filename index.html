@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bengaluru Traffic Congestion &amp; Road Safety — EDA Dashboard</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <button class="btn-ghost menu-toggle-btn" id="menuToggle" type="button">☰ Menu</button>
+        <div class="brand-badge">BLR</div>
+        <div>
+          <h1>Bengaluru Traffic EDA Dashboard</h1>
+          <p>Menu-Driven Visual Report · 19 Graphs Across 4 Datasets</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn-ghost" id="browseAllTopBtn" type="button">All 19 Graphs</button>
+        <button class="btn-ghost" id="themeToggle" type="button">Light Mode</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Dashboard Navigation Menu">
+      <div>
+        <div class="menu-group-title">Dashboard Views</div>
+        <ul class="menu-list">
+          <li>
+            <button class="menu-item active" data-view="overview" type="button">
+              <span class="menu-item-label">Overview &amp; Area Explorer</span>
+              <span class="menu-badge">Home</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" data-view="all" type="button">
+              <span class="menu-item-label">Browse All Graphs</span>
+              <span class="menu-badge">19</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" data-view="methodology" type="button">
+              <span class="menu-item-label">Area Table &amp; Methodology</span>
+              <span class="menu-badge">Info</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="menu-group-title">Datasets (Filter)</div>
+        <ul class="menu-list">
+          <li>
+            <button class="menu-item" data-view="category:main_traffic" type="button">
+              <span class="menu-item-label">Primary Traffic (2022–24)</span>
+              <span class="menu-badge">1–11</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" data-view="category:station_crashes" type="button">
+              <span class="menu-item-label">Station Crashes (2025)</span>
+              <span class="menu-badge">12–13</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" data-view="category:crash_trend" type="button">
+              <span class="menu-item-label">Crash Trend &amp; Forecast</span>
+              <span class="menu-badge">14–16</span>
+            </button>
+          </li>
+          <li>
+            <button class="menu-item" data-view="category:violations" type="button">
+              <span class="menu-item-label">Violations &amp; Fines</span>
+              <span class="menu-badge">17–19</span>
+            </button>
+          </li>
+        </ul>
+      </div>
+
+      <div>
+        <div class="menu-group-title">Individual Graphs (01–19)</div>
+        <ul id="graphMenuList" class="menu-list"></ul>
+      </div>
+    </aside>
+
+    <main class="container">
+    <section id="overviewSection">
+      <section class="hero">
+        <span class="hero-eyebrow">Exploratory Data Analysis</span>
+        <h2>Bengaluru Traffic Congestion, Crashes &amp; Enforcement</h2>
+        <p class="hero-desc">
+          Use the navigation menu on the left to jump to any dataset, inspect individual graphs (01–19) with
+          detailed explanations, or explore area-level congestion metrics below.
+        </p>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Primary Traffic Records</div>
+            <div class="kpi-value">8,936</div>
+            <div class="kpi-sub">Jan 2022 – Aug 2024 · 8 Areas</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Most Congested Area</div>
+            <div class="kpi-value">93.99%</div>
+            <div class="kpi-sub">Koramangala (vs 54.45% Electronic City)</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">2025 Total Crashes</div>
+            <div class="kpi-value">4,893</div>
+            <div class="kpi-sub">807 Fatal across 4 BTP Zones</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">2025 Fine Collection</div>
+            <div class="kpi-value">₹258.17 Cr</div>
+            <div class="kpi-sub">6,989,380 Cases Booked</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="eda-menu-box" id="edaMainMenu" aria-label="Main EDA Menu">
+        <div class="eda-menu-head">
+          <div>
+            <h3>BENGALURU TRAFFIC CONGESTION — EDA | Select a Dataset</h3>
+            <p class="eda-menu-sub">Click an option or press keys 1–4 or 0 on your keyboard</p>
+          </div>
+        </div>
+        <div id="edaMainMenuList" class="eda-menu-grid"></div>
+      </section>
+
+      <section class="explorer-section" aria-label="Interactive Area Explorer">
+        <div class="explorer-header">
+          <div>
+            <h3>Interactive Area Congestion Explorer (2022–2024)</h3>
+            <p>Select any Bengaluru zone to inspect its average congestion and standardised Z-scores</p>
+          </div>
+        </div>
+        <div id="areaPills" class="area-pills"></div>
+        <div id="areaDetailGrid" class="area-detail-grid"></div>
+      </section>
+    </section>
+
+    <section id="edaSubMenuSection" class="hidden-section">
+      <div class="eda-menu-box">
+        <div class="eda-menu-head">
+          <div>
+            <h3 id="subMenuTitle">Dataset Sub-Menu</h3>
+            <p id="subMenuSub" class="eda-menu-sub"></p>
+          </div>
+          <button id="backToMainMenuBtn" class="btn-ghost" type="button">← Back to Main Menu (Esc)</button>
+        </div>
+        <div id="edaSubMenuList" class="eda-menu-grid"></div>
+      </div>
+    </section>
+
+    <section id="inspectionSection" class="inspection-panel hidden-section"></section>
+
+    <section id="graphsSection">
+      <div id="spotlightBar" class="spotlight-bar hidden-section">
+        <span id="spotlightLabel" style="font-weight:700;"></span>
+        <div class="spotlight-actions">
+          <button id="spotPrevBtn" class="btn-ghost" type="button">← Previous Graph</button>
+          <button id="spotNextBtn" class="btn-ghost" type="button">Next Graph →</button>
+          <button id="spotAllBtn" class="btn-ghost" type="button">Show All 19</button>
+        </div>
+      </div>
+
+      <section id="controlsBar" class="controls" aria-label="Filter and search graphs">
+        <div class="tabs" role="tablist">
+          <button class="tab-btn active" data-category="all" type="button">All Graphs (19)</button>
+          <button class="tab-btn" data-category="main_traffic" type="button">Primary Traffic (1–11)</button>
+          <button class="tab-btn" data-category="station_crashes" type="button">Station Crashes (12–13)</button>
+          <button class="tab-btn" data-category="crash_trend" type="button">Crash Trend &amp; Forecast (14–16)</button>
+          <button class="tab-btn" data-category="violations" type="button">Violations &amp; Fines (17–19)</button>
+        </div>
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search graphs, areas, metrics..."
+            aria-label="Search graphs"
+          />
+        </div>
+      </section>
+
+      <div id="resultsMeta" class="results-meta">
+        <span id="resultsCount">Showing 19 of 19 graphs</span>
+        <div class="view-toggle" role="group" aria-label="Layout view">
+          <button id="viewDetailedBtn" class="view-btn active" type="button">Detailed View</button>
+          <button id="viewGridBtn" class="view-btn" type="button">Compact Grid</button>
+        </div>
+      </div>
+
+      <section id="graphList" class="graph-list" aria-live="polite"></section>
+    </section>
+
+    <section id="methodologySection">
+      <h2 class="section-title" id="methodology">Summary Tables &amp; Methodology Notes</h2>
+    <section class="two-col">
+      <div class="panel">
+        <h3>Area Congestion Ranking (2022–2024)</h3>
+        <table class="mini-table">
+          <thead>
+            <tr>
+              <th>Area Name</th>
+              <th>Avg Congestion</th>
+              <th>Volume Z-Score</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Koramangala</td><td>93.99%</td><td>+1.63</td></tr>
+            <tr><td>M.G. Road</td><td>90.58%</td><td>+0.98</td></tr>
+            <tr><td>Indiranagar</td><td>87.64%</td><td>+0.62</td></tr>
+            <tr><td>Hebbal</td><td>80.09%</td><td>-0.06</td></tr>
+            <tr><td>Jayanagar</td><td>77.00%</td><td>-0.28</td></tr>
+            <tr><td>Whitefield</td><td>69.05%</td><td>-0.67</td></tr>
+            <tr><td>Yeshwanthpur</td><td>62.37%</td><td>-0.95</td></tr>
+            <tr><td>Electronic City</td><td>54.45%</td><td>-1.26</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h3>Project Methodology &amp; Caveats</h3>
+        <ul class="notes-list">
+          <li><strong>Datasets are NOT combined:</strong> Each of the 4 CSV files is analysed independently without synthetic cross-dataset joins.</li>
+          <li><strong>Outliers are flagged, not removed:</strong> Extreme values (such as the 24 upper-tail traffic volume readings above 66,026.75) are retained and reported.</li>
+          <li><strong>KTC Act blanks preserved:</strong> Missing K.T.C. Act cells in the violations dataset remain <code>NaN</code> rather than being imputed as zero.</li>
+          <li><strong>Baseline regression caveat:</strong> The 2026 (5,626) and 2027 (6,057) crash projections are trained on 5 post-COVID observations (2021–2025) and are indicative only.</li>
+          <li><strong>Source outputs:</strong> All 19 charts and 16 summary tables are generated by <code>eda.py</code> / <code>run_all.py</code> into <code>outputs/</code>.</li>
+        </ul>
+      </div>
+    </section>
+    </section>
+  </main>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <div class="modal-img-wrap">
+        <img id="modalImg" src="" alt="" />
+      </div>
+      <div class="modal-side">
+        <div class="modal-top">
+          <span id="modalNum" class="graph-num"></span>
+          <button id="modalClose" class="btn-ghost" type="button">Close (Esc)</button>
+        </div>
+        <span id="modalTag" class="graph-tag" style="align-self:flex-start;"></span>
+        <h3 id="modalTitle" class="graph-title"></h3>
+
+        <div class="info-block">
+          <h4>What This Graph Shows</h4>
+          <p id="modalWhat"></p>
+        </div>
+        <div class="info-block">
+          <h4>Key Findings</h4>
+          <p id="modalFindings"></p>
+        </div>
+        <div class="info-block">
+          <h4>Takeaway</h4>
+          <p id="modalTakeaway"></p>
+        </div>
+
+        <div id="modalMetrics" class="metrics-row"></div>
+
+        <div class="modal-nav">
+          <button id="modalPrev" class="btn-ghost" type="button">← Previous</button>
+          <button id="modalNext" class="btn-ghost" type="button">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" class="back-top-btn" type="button" aria-label="Back to top">↑ Top</button>
+  <script src="app.js"></script>
+</body>
+</html>
